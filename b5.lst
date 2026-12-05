@@ -1,0 +1,310 @@
+                      ( thrust_m5_b5.asm):00001         *=====================================================================
+                      ( thrust_m5_b5.asm):00002         * THRUST - BANCO 5: dati dei livelli (usa il tuo thrust_levels.inc)
+                      ( thrust_m5_b5.asm):00003         * lwasm --decb --6809 -o thrust_b5.bin thrust_m5_b5.asm
+                      ( thrust_m5_b5.asm):00004         *=====================================================================
+                      ( thrust_m5_b5.asm):00005                 ORG     $6000
+6000 5435             ( thrust_m5_b5.asm):00006                 FCC     "T5"
+6002 0600             ( thrust_m5_b5.asm):00007                 FCB     NLEVELS,0
+6004 600E603E60446056 ( thrust_m5_b5.asm):00008                 FDB     LEVTAB,LEVGRAV,LEVPOD,LEVOBJ,LEVRST
+     61C6
+                      ( thrust_m5_b5.asm):00009         
+                      ( thrust_m5_b5.asm):00010                 INCLUDE "thrust_levels.inc"
+                      (thrust_levels.inc):00001         * generato da conv_levels.py - non modificare
+     0006             (thrust_levels.inc):00002         NLEVELS EQU     6
+600E                  (thrust_levels.inc):00003         LEVTAB
+600E 623E624762506257 (thrust_levels.inc):00004                 FDB     L0A,L0B,L0C,L0D
+6016 625E626B62786282 (thrust_levels.inc):00005                 FDB     L1A,L1B,L1C,L1D
+601E 628C629C62AC62BD (thrust_levels.inc):00006                 FDB     L2A,L2B,L2C,L2D
+6026 62CE62E462FA6309 (thrust_levels.inc):00007                 FDB     L3A,L3B,L3C,L3D
+602E 631863356352636C (thrust_levels.inc):00008                 FDB     L4A,L4B,L4C,L4D
+6036 6386639D63B463D2 (thrust_levels.inc):00009                 FDB     L5A,L5B,L5C,L5D
+603E                  (thrust_levels.inc):00010         LEVGRAV
+603E 0507090B0C0D     (thrust_levels.inc):00011                 FCB     $05,$07,$09,$0B,$0C,$0D
+6044                  (thrust_levels.inc):00012         LEVPOD
+6044 8F01BD           (thrust_levels.inc):00013                 FCB     $8F,$01,$BD
+6047 7F0238           (thrust_levels.inc):00014                 FCB     $7F,$02,$38
+604A 4E02CE           (thrust_levels.inc):00015                 FCB     $4E,$02,$CE
+604D 8E02D9           (thrust_levels.inc):00016                 FCB     $8E,$02,$D9
+6050 A2038D           (thrust_levels.inc):00017                 FCB     $A2,$03,$8D
+6053 9A03E4           (thrust_levels.inc):00018                 FCB     $9A,$03,$E4
+                      (thrust_levels.inc):00019         * oggetti: tipo, X, Y alto, Y basso, parametro cannone; $FF = fine
+6056                  (thrust_levels.inc):00020         LEVOBJ
+6056 6062             (thrust_levels.inc):00021                 FDB     LO0
+6058 6077             (thrust_levels.inc):00022                 FDB     LO1
+605A 6091             (thrust_levels.inc):00023                 FDB     LO2
+605C 60D3             (thrust_levels.inc):00024                 FDB     LO3
+605E 6110             (thrust_levels.inc):00025                 FDB     LO4
+6060 6170             (thrust_levels.inc):00026                 FDB     LO5
+6062                  (thrust_levels.inc):00027         LO0
+6062 058F01BD00       (thrust_levels.inc):00028                 FCB     5,$8F,$01,$BD,$00
+6067 06A001AB00       (thrust_levels.inc):00029                 FCB     6,$A0,$01,$AB,$00
+606C 046E01B300       (thrust_levels.inc):00030                 FCB     4,$6E,$01,$B3,$00
+6071 007D01BB1E       (thrust_levels.inc):00031                 FCB     0,$7D,$01,$BB,$1E
+6076 FF               (thrust_levels.inc):00032                 FCB     $FF
+6077                  (thrust_levels.inc):00033         LO1
+6077 057F023800       (thrust_levels.inc):00034                 FCB     5,$7F,$02,$38,$00
+607C 066401B100       (thrust_levels.inc):00035                 FCB     6,$64,$01,$B1,$00
+6081 048B023B00       (thrust_levels.inc):00036                 FCB     4,$8B,$02,$3B,$00
+6086 0174021406       (thrust_levels.inc):00037                 FCB     1,$74,$02,$14,$06
+608B 039E020A0F       (thrust_levels.inc):00038                 FCB     3,$9E,$02,$0A,$0F
+6090 FF               (thrust_levels.inc):00039                 FCB     $FF
+6091                  (thrust_levels.inc):00040         LO2
+6091 054E02CE00       (thrust_levels.inc):00041                 FCB     5,$4E,$02,$CE,$00
+6096 06A401C300       (thrust_levels.inc):00042                 FCB     6,$A4,$01,$C3,$00
+609B 047801B100       (thrust_levels.inc):00043                 FCB     4,$78,$01,$B1,$00
+60A0 0497022100       (thrust_levels.inc):00044                 FCB     4,$97,$02,$21,$00
+60A5 049D022100       (thrust_levels.inc):00045                 FCB     4,$9D,$02,$21,$00
+60AA 04A3022100       (thrust_levels.inc):00046                 FCB     4,$A3,$02,$21,$00
+60AF 047D025E00       (thrust_levels.inc):00047                 FCB     4,$7D,$02,$5E,$00
+60B4 0467029100       (thrust_levels.inc):00048                 FCB     4,$67,$02,$91,$00
+60B9 025D02971B       (thrust_levels.inc):00049                 FCB     2,$5D,$02,$97,$1B
+60BE 013E027206       (thrust_levels.inc):00050                 FCB     1,$3E,$02,$72,$06
+60C3 015802480A       (thrust_levels.inc):00051                 FCB     1,$58,$02,$48,$0A
+60C8 02AB021E16       (thrust_levels.inc):00052                 FCB     2,$AB,$02,$1E,$16
+60CD 0181020A04       (thrust_levels.inc):00053                 FCB     1,$81,$02,$0A,$04
+60D2 FF               (thrust_levels.inc):00054                 FCB     $FF
+60D3                  (thrust_levels.inc):00055         LO3
+60D3 058E02D900       (thrust_levels.inc):00056                 FCB     5,$8E,$02,$D9,$00
+60D8 065B024000       (thrust_levels.inc):00057                 FCB     6,$5B,$02,$40,$00
+60DD 08AC025100       (thrust_levels.inc):00058                 FCB     8,$AC,$02,$51,$00
+60E2 08AC028700       (thrust_levels.inc):00059                 FCB     8,$AC,$02,$87,$00
+60E7 0492025700       (thrust_levels.inc):00060                 FCB     4,$92,$02,$57,$00
+60EC 017201D006       (thrust_levels.inc):00061                 FCB     1,$72,$01,$D0,$06
+60F1 005A020106       (thrust_levels.inc):00062                 FCB     0,$5A,$02,$01,$06
+60F6 015A021606       (thrust_levels.inc):00063                 FCB     1,$5A,$02,$16,$06
+60FB 0378022412       (thrust_levels.inc):00064                 FCB     3,$78,$02,$24,$12
+6100 006D024C1F       (thrust_levels.inc):00065                 FCB     0,$6D,$02,$4C,$1F
+6105 018A029206       (thrust_levels.inc):00066                 FCB     1,$8A,$02,$92,$06
+610A 02A202BA1E       (thrust_levels.inc):00067                 FCB     2,$A2,$02,$BA,$1E
+610F FF               (thrust_levels.inc):00068                 FCB     $FF
+6110                  (thrust_levels.inc):00069         LO4
+6110 05A2038D00       (thrust_levels.inc):00070                 FCB     5,$A2,$03,$8D,$00
+6115 068F022900       (thrust_levels.inc):00071                 FCB     6,$8F,$02,$29,$00
+611A 08A4032500       (thrust_levels.inc):00072                 FCB     8,$A4,$03,$25,$00
+611F 0798037500       (thrust_levels.inc):00073                 FCB     7,$98,$03,$75,$00
+6124 047C01C900       (thrust_levels.inc):00074                 FCB     4,$7C,$01,$C9,$00
+6129 049A022B00       (thrust_levels.inc):00075                 FCB     4,$9A,$02,$2B,$00
+612E 04A0022B00       (thrust_levels.inc):00076                 FCB     4,$A0,$02,$2B,$00
+6133 0468028700       (thrust_levels.inc):00077                 FCB     4,$68,$02,$87,$00
+6138 0469030A00       (thrust_levels.inc):00078                 FCB     4,$69,$03,$0A,$00
+613D 046F030A00       (thrust_levels.inc):00079                 FCB     4,$6F,$03,$0A,$00
+6142 0489033500       (thrust_levels.inc):00080                 FCB     4,$89,$03,$35,$00
+6147 048F033500       (thrust_levels.inc):00081                 FCB     4,$8F,$03,$35,$00
+614C 0172020D05       (thrust_levels.inc):00082                 FCB     1,$72,$02,$0D,$05
+6151 03A2020C14       (thrust_levels.inc):00083                 FCB     3,$A2,$02,$0C,$14
+6156 028602831A       (thrust_levels.inc):00084                 FCB     2,$86,$02,$83,$1A
+615B 005D030402       (thrust_levels.inc):00085                 FCB     0,$5D,$03,$04,$02
+6160 038E030012       (thrust_levels.inc):00086                 FCB     3,$8E,$03,$00,$12
+6165 007B032F1E       (thrust_levels.inc):00087                 FCB     0,$7B,$03,$2F,$1E
+616A 03AC036319       (thrust_levels.inc):00088                 FCB     3,$AC,$03,$63,$19
+616F FF               (thrust_levels.inc):00089                 FCB     $FF
+6170                  (thrust_levels.inc):00090         LO5
+6170 059A03E400       (thrust_levels.inc):00091                 FCB     5,$9A,$03,$E4,$00
+6175 06A9040400       (thrust_levels.inc):00092                 FCB     6,$A9,$04,$04,$00
+617A 07A1039800       (thrust_levels.inc):00093                 FCB     7,$A1,$03,$98,$00
+617F 08BE035D00       (thrust_levels.inc):00094                 FCB     8,$BE,$03,$5D,$00
+6184 049A02F800       (thrust_levels.inc):00095                 FCB     4,$9A,$02,$F8,$00
+6189 04C1025700       (thrust_levels.inc):00096                 FCB     4,$C1,$02,$57,$00
+618E 02AF03BF1A       (thrust_levels.inc):00097                 FCB     2,$AF,$03,$BF,$1A
+6193 019B03AC06       (thrust_levels.inc):00098                 FCB     1,$9B,$03,$AC,$06
+6198 01A2038609       (thrust_levels.inc):00099                 FCB     1,$A2,$03,$86,$09
+619D 039B032E12       (thrust_levels.inc):00100                 FCB     3,$9B,$03,$2E,$12
+61A2 017B031F06       (thrust_levels.inc):00101                 FCB     1,$7B,$03,$1F,$06
+61A7 02AC02C116       (thrust_levels.inc):00102                 FCB     2,$AC,$02,$C1,$16
+61AC 03AC02A812       (thrust_levels.inc):00103                 FCB     3,$AC,$02,$A8,$12
+61B1 02AC02671B       (thrust_levels.inc):00104                 FCB     2,$AC,$02,$67,$1B
+61B6 03CA023E12       (thrust_levels.inc):00105                 FCB     3,$CA,$02,$3E,$12
+61BB 0199023905       (thrust_levels.inc):00106                 FCB     1,$99,$02,$39,$05
+61C0 039901CC0E       (thrust_levels.inc):00107                 FCB     3,$99,$01,$CC,$0E
+61C5 FF               (thrust_levels.inc):00108                 FCB     $FF
+                      (thrust_levels.inc):00109         * ripartenze: n, poi X nave, Y nave (2), X finestra, Y finestra (2)
+61C6                  (thrust_levels.inc):00110         LEVRST
+61C6 61D2             (thrust_levels.inc):00111                 FDB     LR0
+61C8 61D9             (thrust_levels.inc):00112                 FDB     LR1
+61CA 61E0             (thrust_levels.inc):00113                 FDB     LR2
+61CC 61F3             (thrust_levels.inc):00114                 FDB     LR3
+61CE 6206             (thrust_levels.inc):00115                 FDB     LR4
+61D0 621F             (thrust_levels.inc):00116                 FDB     LR5
+61D2                  (thrust_levels.inc):00117         LR0
+61D2 01               (thrust_levels.inc):00118                 FCB     1
+61D3 6C019156012D     (thrust_levels.inc):00119                 FCB     $6C,$01,$91,$56,$01,$2D
+61D9                  (thrust_levels.inc):00120         LR1
+61D9 01               (thrust_levels.inc):00121                 FCB     1
+61DA 6C019156012D     (thrust_levels.inc):00122                 FCB     $6C,$01,$91,$56,$01,$2D
+61E0                  (thrust_levels.inc):00123         LR2
+61E0 03               (thrust_levels.inc):00124                 FCB     3
+61E1 6C019156012D     (thrust_levels.inc):00125                 FCB     $6C,$01,$91,$56,$01,$2D
+61E7 86022D6F01BE     (thrust_levels.inc):00126                 FCB     $86,$02,$2D,$6F,$01,$BE
+61ED 480296320223     (thrust_levels.inc):00127                 FCB     $48,$02,$96,$32,$02,$23
+61F3                  (thrust_levels.inc):00128         LR3
+61F3 03               (thrust_levels.inc):00129                 FCB     3
+61F4 6C019156012D     (thrust_levels.inc):00130                 FCB     $6C,$01,$91,$56,$01,$2D
+61FA 7B01E657016A     (thrust_levels.inc):00131                 FCB     $7B,$01,$E6,$57,$01,$6A
+6200 A1024A7601D8     (thrust_levels.inc):00132                 FCB     $A1,$02,$4A,$76,$01,$D8
+6206                  (thrust_levels.inc):00133         LR4
+6206 04               (thrust_levels.inc):00134                 FCB     4
+6207 6C019156012D     (thrust_levels.inc):00135                 FCB     $6C,$01,$91,$56,$01,$2D
+620D 7B02685801EE     (thrust_levels.inc):00136                 FCB     $7B,$02,$68,$58,$01,$EE
+6213 6B02DC430266     (thrust_levels.inc):00137                 FCB     $6B,$02,$DC,$43,$02,$66
+6219 81031564029F     (thrust_levels.inc):00138                 FCB     $81,$03,$15,$64,$02,$9F
+621F                  (thrust_levels.inc):00139         LR5
+621F 05               (thrust_levels.inc):00140                 FCB     5
+6220 6C019156012D     (thrust_levels.inc):00141                 FCB     $6C,$01,$91,$56,$01,$2D
+6226 A2024B8C01D8     (thrust_levels.inc):00142                 FCB     $A2,$02,$4B,$8C,$01,$D8
+622C 9A02D482025A     (thrust_levels.inc):00143                 FCB     $9A,$02,$D4,$82,$02,$5A
+6232 87032A6E02B4     (thrust_levels.inc):00144                 FCB     $87,$03,$2A,$6E,$02,$B4
+6238 AE039887031B     (thrust_levels.inc):00145                 FCB     $AE,$03,$98,$87,$03,$1B
+623E                  (thrust_levels.inc):00146         L0A
+623E FFFFAB010F010C01 (thrust_levels.inc):00147                 FCB     $FF,$FF,$AB,$01,$0F,$01,$0C,$01,$FF
+     FF
+6247                  (thrust_levels.inc):00148         L0B
+6247 0000005501150119 (thrust_levels.inc):00149                 FCB     $00,$00,$00,$55,$01,$15,$01,$19,$00
+     00
+6250                  (thrust_levels.inc):00150         L0C
+6250 FFFFAB010901FF   (thrust_levels.inc):00151                 FCB     $FF,$FF,$AB,$01,$09,$01,$FF
+6257                  (thrust_levels.inc):00152         L0D
+6257 000000B7FFF100   (thrust_levels.inc):00153                 FCB     $00,$00,$00,$B7,$FF,$F1,$00
+625E                  (thrust_levels.inc):00154         L1A
+625E FFFFAF010B011736 (thrust_levels.inc):00155                 FCB     $FF,$FF,$AF,$01,$0B,$01,$17,$36,$17,$14,$0F,$01
+     17140F01
+626A FF               (thrust_levels.inc):00156                 FCB     $FF
+626B                  (thrust_levels.inc):00157         L1B
+626B 0000004A01190100 (thrust_levels.inc):00158                 FCB     $00,$00,$00,$4A,$01,$19,$01,$00,$FF,$00,$01,$14
+     FF000114
+6277 00               (thrust_levels.inc):00159                 FCB     $00
+6278                  (thrust_levels.inc):00160         L1C
+6278 FFFFAF011B3A1115 (thrust_levels.inc):00161                 FCB     $FF,$FF,$AF,$01,$1B,$3A,$11,$15,$18,$FF
+     18FF
+6282                  (thrust_levels.inc):00162         L1D
+6282 000000B4FF000100 (thrust_levels.inc):00163                 FCB     $00,$00,$00,$B4,$FF,$00,$01,$00,$FF,$00
+     FF00
+628C                  (thrust_levels.inc):00164         L2A
+628C FFFFB901500A3201 (thrust_levels.inc):00165                 FCB     $FF,$FF,$B9,$01,$50,$0A,$32,$01,$0A,$1E,$01,$0A
+     0A1E010A
+6298 550A01FF         (thrust_levels.inc):00166                 FCB     $55,$0A,$01,$FF
+629C                  (thrust_levels.inc):00167         L2B
+629C 0000008700FF00E2 (thrust_levels.inc):00168                 FCB     $00,$00,$00,$87,$00,$FF,$00,$E2,$FF,$00,$F1,$FF
+     FF00F1FF
+62A8 00011500         (thrust_levels.inc):00169                 FCB     $00,$01,$15,$00
+62AC                  (thrust_levels.inc):00170         L2C
+62AC FFFFB90113013C01 (thrust_levels.inc):00171                 FCB     $FF,$FF,$B9,$01,$13,$01,$3C,$01,$14,$0A,$01,$3C
+     140A013C
+62B8 01320109FF       (thrust_levels.inc):00172                 FCB     $01,$32,$01,$09,$FF
+62BD                  (thrust_levels.inc):00173         L2D
+62BD 000000B400E90018 (thrust_levels.inc):00174                 FCB     $00,$00,$00,$B4,$00,$E9,$00,$18,$00,$FF,$EC,$00
+     00FFEC00
+62C9 E200ECFF00       (thrust_levels.inc):00175                 FCB     $E2,$00,$EC,$FF,$00
+62CE                  (thrust_levels.inc):00176         L3A
+62CE FFFFA00113011526 (thrust_levels.inc):00177                 FCB     $FF,$FF,$A0,$01,$13,$01,$15,$26,$14,$0A,$06,$14
+     140A0614
+62DA 22011401261C240A (thrust_levels.inc):00178                 FCB     $22,$01,$14,$01,$26,$1C,$24,$0A,$FF,$FF
+     FFFF
+62E4                  (thrust_levels.inc):00179         L3B
+62E4 0000005A011100FF (thrust_levels.inc):00180                 FCB     $00,$00,$00,$5A,$01,$11,$00,$FF,$00,$01,$00,$FF
+     000100FF
+62F0 0019012100FF0001 (thrust_levels.inc):00181                 FCB     $00,$19,$01,$21,$00,$FF,$00,$01,$00,$00
+     0000
+62FA                  (thrust_levels.inc):00182         L3C
+62FA FFFFA00167011218 (thrust_levels.inc):00183                 FCB     $FF,$FF,$A0,$01,$67,$01,$12,$18,$01,$84,$18,$14
+     01841814
+6306 01FFFF           (thrust_levels.inc):00184                 FCB     $01,$FF,$FF
+6309                  (thrust_levels.inc):00185         L3D
+6309 0000008D00E20001 (thrust_levels.inc):00186                 FCB     $00,$00,$00,$8D,$00,$E2,$00,$01,$28,$00,$FF,$00
+     2800FF00
+6315 F40000           (thrust_levels.inc):00187                 FCB     $F4,$00,$00
+6318                  (thrust_levels.inc):00188         L4A
+6318 FFFFA50115160138 (thrust_levels.inc):00189                 FCB     $FF,$FF,$A5,$01,$15,$16,$01,$38,$01,$0C,$1C,$01
+     010C1C01
+6324 28140156140E011C (thrust_levels.inc):00190                 FCB     $28,$14,$01,$56,$14,$0E,$01,$1C,$0C,$01,$1E,$0C
+     0C011E0C
+6330 01520801FF       (thrust_levels.inc):00191                 FCB     $01,$52,$08,$01,$FF
+6335                  (thrust_levels.inc):00192         L4B
+6335 0000005801001700 (thrust_levels.inc):00193                 FCB     $00,$00,$00,$58,$01,$00,$17,$00,$F6,$FF,$00,$0A
+     F6FF000A
+6341 00FFEC000100F600 (thrust_levels.inc):00194                 FCB     $00,$FF,$EC,$00,$01,$00,$F6,$00,$01,$12,$00,$01
+     01120001
+634D 1400010A00       (thrust_levels.inc):00195                 FCB     $14,$00,$01,$0A,$00
+6352                  (thrust_levels.inc):00196         L4C
+6352 FFFFA50164010A1E (thrust_levels.inc):00197                 FCB     $FF,$FF,$A5,$01,$64,$01,$0A,$1E,$01,$28,$01,$28
+     01280128
+635E 0A0122202C010A16 (thrust_levels.inc):00198                 FCB     $0A,$01,$22,$20,$2C,$01,$0A,$16,$01,$3E,$10,$1E
+     013E101E
+636A 0CFF             (thrust_levels.inc):00199                 FCB     $0C,$FF
+636C                  (thrust_levels.inc):00200         L4D
+636C 00000093000E0100 (thrust_levels.inc):00201                 FCB     $00,$00,$00,$93,$00,$0E,$01,$00,$DC,$00,$08,$00
+     DC000800
+6378 FFDE0001000A0100 (thrust_levels.inc):00202                 FCB     $FF,$DE,$00,$01,$00,$0A,$01,$00,$10,$00,$01,$00
+     10000100
+6384 FF00             (thrust_levels.inc):00203                 FCB     $FF,$00
+6386                  (thrust_levels.inc):00204         L5A
+6386 FFFF7F013E015028 (thrust_levels.inc):00205                 FCB     $FF,$FF,$7F,$01,$3E,$01,$50,$28,$01,$0A,$A2,$01
+     010AA201
+6392 360D14360E0D1F0A (thrust_levels.inc):00206                 FCB     $36,$0D,$14,$36,$0E,$0D,$1F,$0A,$39,$01,$FF
+     3901FF
+639D                  (thrust_levels.inc):00207         L5B
+639D 0000004D00170100 (thrust_levels.inc):00208                 FCB     $00,$00,$00,$4D,$00,$17,$01,$00,$EC,$FF,$00,$EF
+     ECFF00EF
+63A9 00FF000100FF00FF (thrust_levels.inc):00209                 FCB     $00,$FF,$00,$01,$00,$FF,$00,$FF,$00,$0B,$00
+     000B00
+63B4                  (thrust_levels.inc):00210         L5C
+63B4 FFFF7F012B143741 (thrust_levels.inc):00211                 FCB     $FF,$FF,$7F,$01,$2B,$14,$37,$41,$14,$14,$01,$1C
+     1414011C
+63C0 2212140A3201272C (thrust_levels.inc):00212                 FCB     $22,$12,$14,$0A,$32,$01,$27,$2C,$1E,$07,$07,$38
+     1E070738
+63CC 1C23011601FF     (thrust_levels.inc):00213                 FCB     $1C,$23,$01,$16,$01,$FF
+63D2                  (thrust_levels.inc):00214         L5D
+63D2 000000B7FF000100 (thrust_levels.inc):00215                 FCB     $00,$00,$00,$B7,$FF,$00,$01,$00,$01,$00,$E7,$FF
+     0100E7FF
+63DE 000100FF00EB0001 (thrust_levels.inc):00216                 FCB     $00,$01,$00,$FF,$00,$EB,$00,$01,$00,$01,$FF,$00
+     0001FF00
+63EA FF000D00F100     (thrust_levels.inc):00217                 FCB     $FF,$00,$0D,$00,$F1,$00
+63F0                  ( thrust_m5_b5.asm):00011         B5END
+                      ( thrust_m5_b5.asm):00012                 IFGT    B5END-$A000
+                      ( thrust_m5_b5.asm):00013                 ERROR   "il banco 5 supera 16 KB"
+                      ( thrust_m5_b5.asm):00014                 ENDC
+                      ( thrust_m5_b5.asm):00015                 END
+
+Symbol Table:
+[ G] B5END                            63F0
+[ G] L0A                              623E
+[ G] L0B                              6247
+[ G] L0C                              6250
+[ G] L0D                              6257
+[ G] L1A                              625E
+[ G] L1B                              626B
+[ G] L1C                              6278
+[ G] L1D                              6282
+[ G] L2A                              628C
+[ G] L2B                              629C
+[ G] L2C                              62AC
+[ G] L2D                              62BD
+[ G] L3A                              62CE
+[ G] L3B                              62E4
+[ G] L3C                              62FA
+[ G] L3D                              6309
+[ G] L4A                              6318
+[ G] L4B                              6335
+[ G] L4C                              6352
+[ G] L4D                              636C
+[ G] L5A                              6386
+[ G] L5B                              639D
+[ G] L5C                              63B4
+[ G] L5D                              63D2
+[ G] LEVGRAV                          603E
+[ G] LEVOBJ                           6056
+[ G] LEVPOD                           6044
+[ G] LEVRST                           61C6
+[ G] LEVTAB                           600E
+[ G] LO0                              6062
+[ G] LO1                              6077
+[ G] LO2                              6091
+[ G] LO3                              60D3
+[ G] LO4                              6110
+[ G] LO5                              6170
+[ G] LR0                              61D2
+[ G] LR1                              61D9
+[ G] LR2                              61E0
+[ G] LR3                              61F3
+[ G] LR4                              6206
+[ G] LR5                              621F
+[ G] NLEVELS                          0006
